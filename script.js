@@ -13,7 +13,8 @@ trackingForm?.addEventListener("submit", async event => {
   trackingResult.innerHTML = "";
 
   try {
-    const response = await fetch(`/api/public/veiculo/${encodeURIComponent(plate)}`);
+    const apiBase = window.AUTO_POSITION_API_URL || "https://md-production-4357c881.up.railway.app";
+    const response = await fetch(`${apiBase}/api/public/veiculo/${encodeURIComponent(plate)}`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Veículo não encontrado.");
 
@@ -39,7 +40,8 @@ requestForm?.addEventListener("submit", async event => {
   };
 
   try {
-    const response = await fetch("/api/public/solicitacoes", {
+    const apiBase = window.AUTO_POSITION_API_URL || "https://md-production-4357c881.up.railway.app";
+    const response = await fetch(`${apiBase}/api/public/solicitacoes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)

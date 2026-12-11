@@ -7,3 +7,5 @@ marshmallow==4.1.0
 pytest==9.0.2
 Flask-Migrate==4.1.0
 reportlab==4.4.5
+gunicorn==23.0.0
+psycopg2-binary==2.9.10
