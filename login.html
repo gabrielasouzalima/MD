@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Magrão Car Service</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="autoposition.css">
+</head>
+<body class="ap-body login-page">
+  <main class="login-screen">
+    <div class="login-brand">
+      <img src="images/centro_automotivo_md_transparente.png" alt="Magrão Car Service">
+      <span>AutoPosition</span>
+    </div>
+    <form class="login-card" id="login-form">
+      <p class="login-kicker">Acesso administrativo</p>
+      <h1>Entrar no sistema</h1>
+      <label>Usuário<input id="login-user" autocomplete="username" required></label>
+      <label>Senha<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <button class="ap-button ap-button-primary" type="submit">Acessar sistema</button>
+      <a class="login-back" href="index.html">← Voltar ao site institucional</a>
+    </form>
+  </main>
+  <script src="autoposition-api.js"></script>
+  <script src="autoposition-login.js"></script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 :root {
-  --ink: #111318;
+  --ink: #121212;
   --ink-soft: #1c2027;
   --graphite: #272b32;
-  --lime: #006082;
-  --lime-hover: #004c65;
-  --paper: #f2f6f7;
+  --lime: #FFC107;
+  --lime-hover: #E5A800;
+  --paper: #F4F4F4;
   --white: #ffffff;
   --muted: #70747a;
-  --line: #dde5e7;
+  --line: #E2E2E2;
   --heading: "Rajdhani", sans-serif;
   --body: "Manrope", sans-serif;
   --shadow: 0 18px 50px rgba(17, 19, 24, 0.12);
@@ -75,7 +75,7 @@ button {
   inset: 0 0 auto;
   z-index: 100;
   height: 84px;
-  background: rgba(17, 19, 24, 0.96);
+  background: rgba(18, 18, 18, 0.96);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
 }
@@ -484,7 +484,7 @@ button {
   content: "✓";
   position: absolute;
   left: 0;
-  color: #006082;
+  color: #FFC107;
 }
 
 .text-link {
@@ -540,7 +540,7 @@ button {
   position: relative;
   z-index: 2;
   transform: translateY(-5px);
-  background: #f7fafb;
+  background: #FFFDF6;
   box-shadow: var(--shadow);
 }
 
@@ -549,8 +549,8 @@ button {
   place-items: center;
   width: 52px;
   height: 52px;
-  background: #d8edf3;
-  color: #004c65;
+  background: #FFF4C2;
+  color: #E5A800;
   margin-bottom: 28px;
 }
 
@@ -590,7 +590,7 @@ button {
 }
 
 .service-card__link span {
-  color: #006082;
+  color: #FFC107;
 }
 
 .gallery {
@@ -652,7 +652,7 @@ button {
 .value-card__number {
   display: block;
   margin-bottom: 44px;
-  color: #006082;
+  color: #FFC107;
   font-family: var(--heading);
   font-size: 18px;
   font-weight: 700;
@@ -685,7 +685,7 @@ button {
 }
 
 .cta .section-kicker {
-  color: #d8edf3;
+  color: #FFF4C2;
 }
 
 .cta h2 {
@@ -820,18 +820,6 @@ button {
   color: var(--lime);
 }
 
-.map {
-  height: 340px;
-  background: #343941;
-}
-
-.map iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  filter: grayscale(.25) contrast(.95);
-}
-
 .map-link {
   display: flex;
   justify-content: space-between;
@@ -893,6 +881,22 @@ button {
 
 .footer__bottom a {
   color: #aaaeb4;
+}
+
+.footer__bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-admin-link {
+  color: #777b82 !important;
+  font-size: 10px;
+  opacity: .72;
+}
+
+.footer-admin-link:hover {
+  color: var(--lime) !important;
 }
 
 .toast {

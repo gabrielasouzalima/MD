@@ -1,122 +1,57 @@
-// Configurações editáveis
-// Substitua pelo número oficial no formato internacional, apenas números: 5531XXXXXXXXX
-const WHATSAPP_NUMBER = "553181219772";
-const INSTAGRAM_URL = "https://www.instagram.com/centroautomotivomdbetim";
+const trackingForm = document.querySelector("#tracking-form");
+const trackingStatus = document.querySelector("#tracking-status");
+const trackingResult = document.querySelector("#tracking-result");
+const requestForm = document.querySelector("#request-form");
+const requestStatus = document.querySelector("#request-status");
 
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-const navLinks = document.querySelectorAll(".nav__link");
-const whatsappLinks = document.querySelectorAll(".js-whatsapp");
-const toast = document.getElementById("toast");
+const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[character]));
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  window.clearTimeout(showToast.timeout);
-  showToast.timeout = window.setTimeout(() => toast.classList.remove("show"), 4200);
-}
-
-function hasWhatsAppNumber() {
-  return /^\d{10,15}$/.test(WHATSAPP_NUMBER) && !WHATSAPP_NUMBER.includes("000000");
-}
-
-function openWhatsApp(message) {
-  if (!hasWhatsAppNumber()) {
-    showToast("WhatsApp ainda não configurado: adicione o número oficial no script.js.");
-    return;
-  }
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-});
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-whatsappLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    openWhatsApp(link.dataset.message || "Olá! Gostaria de falar com o Centro Automotivo MDB.");
-  });
-});
-
-// Atualiza o ano do rodapé
-document.getElementById("current-year").textContent = new Date().getFullYear();
-
-// Destaque do item ativo no menu durante a rolagem
-const sections = document.querySelectorAll("main section[id]");
-const observerMenu = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-    });
-  });
-}, { rootMargin: "-35% 0px -55%", threshold: 0 });
-
-sections.forEach((section) => observerMenu.observe(section));
-
-// Animações leves ao entrar na tela
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-
-// Formulário de orçamento com validação e mensagem preparada para o WhatsApp
-const quoteForm = document.getElementById("quote-form");
-const formStatus = document.getElementById("form-status");
-
-quoteForm.addEventListener("submit", (event) => {
+trackingForm?.addEventListener("submit", async event => {
   event.preventDefault();
+  const plate = document.querySelector("#tracking-plate").value.trim().toUpperCase().replace(/\s/g, "");
+  trackingStatus.textContent = "Consultando...";
+  trackingResult.innerHTML = "";
 
-  const requiredFields = [
-    document.getElementById("nome"),
-    document.getElementById("veiculo"),
-    document.getElementById("servico")
-  ];
+  try {
+    const response = await fetch(`/api/public/veiculo/${encodeURIComponent(plate)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Veículo não encontrado.");
 
-  let firstInvalid = null;
-  requiredFields.forEach((field) => {
-    const wrapper = field.closest(".form-field");
-    const invalid = field.value.trim() === "";
-    wrapper.classList.toggle("invalid", invalid);
-    if (invalid && !firstInvalid) firstInvalid = field;
-  });
-
-  if (firstInvalid) {
-    formStatus.textContent = "Preencha os campos obrigatórios antes de continuar.";
-    firstInvalid.focus();
-    return;
+    const stageIndex = { entrada: 1, aguardando_diagnostico: 2, em_manutencao: 3, aguardando_revisao: 4, finalizado: 5 };
+    const current = stageIndex[data.etapa_id] || 1;
+    trackingStatus.textContent = "";
+    trackingResult.innerHTML = `<article class="public-tracking-card"><h3>${escapeHtml(data.placa)} • ${escapeHtml(data.marca)} ${escapeHtml(data.modelo)}</h3><p><strong>Etapa:</strong> ${escapeHtml(data.etapa)}</p><p><strong>Responsável:</strong> ${escapeHtml(data.responsavel || "A definir")}</p><p><strong>Previsão:</strong> ${data.previsao_entrega ? new Date(`${data.previsao_entrega}T12:00:00`).toLocaleDateString("pt-BR") : "A confirmar"}</p><div class="public-progress"><i style="width:${current * 20}%"></i></div></article>`;
+  } catch (error) {
+    trackingStatus.textContent = error.message;
   }
-
-  const nome = document.getElementById("nome").value.trim();
-  const veiculo = document.getElementById("veiculo").value.trim();
-  const servico = document.getElementById("servico").value;
-  const mensagem = document.getElementById("mensagem").value.trim();
-
-  const text = [
-    "Olá! Gostaria de solicitar um orçamento no Centro Automotivo MDB.",
-    `Nome: ${nome}`,
-    `Veículo: ${veiculo}`,
-    `Serviço: ${servico}`,
-    mensagem ? `Mensagem: ${mensagem}` : ""
-  ].filter(Boolean).join("\n");
-
-  formStatus.textContent = "Preparando conversa no WhatsApp...";
-  openWhatsApp(text);
 });
+
+requestForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  requestStatus.textContent = "Enviando solicitação...";
+  const formData = new FormData(requestForm);
+  const payload = {
+    nome: formData.get("nome"),
+    telefone: formData.get("telefone"),
+    placa: formData.get("placa"),
+    modelo: formData.get("modelo"),
+    servico: formData.get("servico")
+  };
+
+  try {
+    const response = await fetch("/api/public/solicitacoes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Não foi possível enviar a solicitação.");
+    requestForm.reset();
+    requestStatus.textContent = "Solicitação enviada. A equipe poderá consultar os dados no sistema.";
+  } catch (error) {
+    requestStatus.textContent = error.message;
+  }
+});
+
+const year = document.querySelector("#current-year");
+if (year) year.textContent = new Date().getFullYear();

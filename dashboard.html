@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Magrão Car Service</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="autoposition.css">
+  <script src="https://kit.fontawesome.com/a3a9f84800.js" crossorigin="anonymous"></script>
+</head>
+<body class="ap-body">
+  <div class="ap-shell" id="ap-shell">
+    <aside class="ap-sidebar" id="ap-sidebar">
+      <div class="ap-brand">
+        <span class="ap-brand-mark">M</span>
+        <div><strong>AutoPosition</strong><span>Gestão da oficina</span></div>
+      </div>
+      <button class="ap-sidebar-close" id="sidebar-close" aria-label="Fechar menu">×</button>
+      <nav class="ap-nav">
+        <button class="ap-nav-link active" data-view="dashboard"><i class="fa fa-grid-2"></i><span>Dashboard</span></button>
+        <button class="ap-nav-link" data-view="kanban"><i class="fa fa-columns-3"></i><span>Kanban de serviços</span></button>
+        <button class="ap-nav-link" data-view="vehicles"><i class="fa fa-car"></i><span>Cadastro de veículos</span></button>
+        <button class="ap-nav-link" data-view="locations"><i class="fa fa-map-location-dot"></i><span>Localização</span></button>
+        <button class="ap-nav-link" data-view="history"><i class="fa fa-clock-rotate-left"></i><span>Histórico</span></button>
+        <button class="ap-nav-link" data-view="five-s"><i class="fa fa-clipboard-check"></i><span>Organização 5S</span></button>
+        <button class="ap-nav-link" data-view="requests"><i class="fa fa-inbox"></i><span>Solicitações</span></button>
+        <button class="ap-nav-link" data-view="employees"><i class="fa fa-users"></i><span>Funcionários</span></button>
+        <button class="ap-nav-link" data-view="reports"><i class="fa fa-chart-pie"></i><span>Relatórios</span></button>
+        <button class="ap-nav-link" data-view="settings"><i class="fa fa-gear"></i><span>Configurações</span></button>
+      </nav>
+      <button class="ap-site-link" id="open-site">Voltar ao site <i class="fa fa-arrow-up-right-from-square"></i></button>
+    </aside>
+    <main class="ap-main">
+      <header class="ap-topbar">
+        <button class="ap-menu-toggle" id="sidebar-open" aria-label="Abrir menu"><i class="fa fa-bars"></i></button>
+        <div class="ap-page-heading"><p id="ap-breadcrumb">AutoPosition / Dashboard</p><h1 id="ap-page-title">Dashboard</h1></div>
+        <div class="ap-user">
+          <div><strong id="ap-user-name">Administrador</strong><span id="ap-user-role">Administrador</span></div>
+          <button id="logout-button" title="Sair"><i class="fa fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </header>
+      <div class="ap-content" id="ap-content"><p>Carregando dados do banco...</p></div>
+    </main>
+  </div>
+  <div class="ap-modal-backdrop" id="ap-modal-backdrop" hidden>
+    <section class="ap-modal" role="dialog" aria-modal="true" aria-labelledby="ap-modal-title">
+      <header class="ap-modal-header"><div><p id="ap-modal-kicker">Cadastro</p><h2 id="ap-modal-title">Veículo</h2></div><button id="ap-modal-close" aria-label="Fechar">×</button></header>
+      <div class="ap-modal-body" id="ap-modal-body"></div>
+    </section>
+  </div>
+  <div class="ap-toast" id="ap-toast" role="status" aria-live="polite"></div>
+  <script src="autoposition-api.js"></script>
+  <script src="autoposition.js"></script>
+</body>
+</html>
